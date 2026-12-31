@@ -87,6 +87,37 @@ Design facts (from the Pi 4B mechanical drawing and project_stingray docs):
   adjust the `*_FOOTPRINT` / `*_CENTRE` constants before the first print.
 - Print in **PETG** (Pi peaks ~56.5 °C; PLA's ~60 °C Tg is too close).
 
+## Firefly Jar Lantern (esp32_fun_experiments / fireflyjar_wroom)
+
+`cad/fun/firefly_jar_lantern.py` — a Ø72 mm cylindrical "lantern" that sits
+**inside the glass jar** (jar inner Ø ~90–100 mm, lined with butter paper).
+The ESP32-WROOM-32 30-pin DevKit and the 10-channel RC firefly circuit live
+inside; **ten 5 mm LEDs seat in pockets in the wall** at 36° spacing and glow
+outward through the butter paper — fireflies.
+
+```bash
+uv run python cad/fun/firefly_jar_lantern.py
+```
+
+Exports `export/firefly_jar_lantern_base.step` and
+`export/firefly_jar_lantern_lid.step`.
+
+Design facts:
+
+- Board standoffs at the verified **46.8 × 23.4 mm** DevKit V1 hole pattern
+  (Ø2.9 holes = M2.5 clearance) → **M2.5 × 8 screws**, Ø2.1 pilots in Ø6 × 4
+  standoffs. Board 51.5 × 28.4 mm — verify your board revision with calipers.
+- **USB passthrough slot** (14 mm wide at 18°): power and flashing **without
+  opening the box** — the cable exits to the jar rim.
+- Lid retention: **4× M3 × 10 SHCS into heat-set inserts** (Ø4.0 × 6 mm holes)
+  in free-standing inboard bosses at 45/135/225/315° — clear of the board and
+  the lid lip.
+- LED pockets are Ø5.2 (slip fit); tighten to Ø4.9 (`LED_HOLE_DIA`) for a
+  press fit. Wiring per channel: GPIO → 220–470 Ω → (LED ∥ 100–220 µF cap) →
+  GND, per the fireflyjar_wroom README.
+- The jar's butter-paper liner is the diffuser — keep the paper between the
+  wall and the jar glass; the LED pockets face outward.
+
 ## Bambu Studio print checklist
 
 1. Open Bambu Studio → **File → Import → Import STEP**, select the `.step` file
