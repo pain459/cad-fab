@@ -118,30 +118,36 @@ Design facts:
 - The jar's butter-paper liner is the diffuser — keep the paper between the
   wall and the jar glass; the LED pockets face outward.
 
-## Cigarette storage box (20 king-size, flip-top)
+## Cigarette storage box (20 king-size, sleeve + end flip lid)
 
-`cad/organizers/cigarette_box.py` — a pack-style box for **20 standard Indian
-king-size cigarettes** (84 mm long, ~7.9 mm diameter) with a **real-pack
-flip-top lid**: a flap hinged at one short end (61.2 mm side) and tucking
-shut at the opposite short end — cap-style, no hardware.
+`cad/organizers/cigarette_box.py` — a **sleeve-style box** for **20 standard
+Indian king-size cigarettes** (84 mm long, ~7.9 mm diameter), modeled on the
+classic hard pack (see `references/image.png`, kept local): the bundle slides
+in **axially** through the sleeve, and a **hinged flip lid caps the small end
+face** (58 × 24 mm = the bundle cross-section). Open the lid and the top row
+is exposed — dispense one at a time, like a real pack. No hardware.
 
 ```bash
 uv run python cad/organizers/cigarette_box.py
 ```
 
 Exports `export/cigarette_box_base.step` and `export/cigarette_box_flap.step`
-(**print-ready orientations**: base open-side-up; flap plate flat with the
-tongue/tab pointing up — flip the flap in use so tongue/tab hang down).
+(**print-ready orientations**: base = sleeve flat, collar protruding; flap =
+plate flat with tongue/tab pointing up — flip the lid in use so tongue/tab
+plug into the collar).
 
-- Cavity **86 × 58 × 24 mm**; stack **7 + 6 + 7 staggered** rows (row pitch =
+- **Sleeve**: cavity **86 × 58 × 24 mm**, closed floor + closed top wall, open
+  only at one small end; stack **7 + 6 + 7 staggered** rows (row pitch =
   Ø × √3/2) — the packing real king-size packs use.
-- **Hinge**: tongue-and-slot tab joint on ONE SHORT END (61.2 mm side) — a
-  0.6 × 40 × 7.8 mm tongue on the flap's -X end edge plugs into a slot in the
-  -X end rim; the tongue root flexes (flex stress runs within layer planes →
-  good living-hinge durability). 0.5 mm side clearance, 0.2 mm bottom
-  clearance. Cap-style flip from the short side.
-- **Tuck catch**: an 8 × 1 × 2 mm tab on the flap's +X end edge snaps into a
-  catch pocket in the +X end rim (0.2 mm clearance) — lift the tab to open.
+- **Collar**: an 8 mm raised frame around the opening so the hinge slot and
+  tuck catch have material to bite into (the 1.6 mm end wall alone is too
+  thin). Hinge slot and tuck pocket live in the collar's side members.
+- **Hinge**: tongue-and-slot tab joint — a 0.5 × 18 × 6.3 mm tongue on the
+  lid's edge plugs into a 0.7 × 19 × 6.5 mm slot; the tongue root flexes
+  (flex stress runs within layer planes → good living-hinge durability).
+  0.5 mm side clearance, 0.2 mm bottom clearance.
+- **Tuck catch**: an 8 × 1 × 2.8 mm tab on the lid's opposite edge snaps into
+  a catch pocket in the collar (0.2 mm clearance) — lift the tab to open.
 - Verify your brand's diameter with calipers (`CIG_DIA`) — brands vary.
 - **Material**: PLA gives the best hinge fatigue life; PETG works but expect
   fewer open/close cycles. Print both parts as oriented above, no supports.

@@ -225,3 +225,4 @@ __marimo__/
 # cad-fab specifics
 .DS_Store
 print/*.gcode.3mf
+references/
