@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Cigarette storage box — 20 standard Indian king-size cigarettes.
+"""Cigarette storage box — 20 Indian king-size cigarettes, flip-top pack style.
 
-Pack-style box mirroring a real king-size pack's staggered 7+6+7 hexagonal
-arrangement (that is how 20 cigarettes fit a ~55 x 22 mm cross-section):
+Real-pack experience: a flap hinged at the back, tucking shut at the front —
+no hardware. The hinge is a TONGUE-AND-SLOT tab joint: a thin vertical tongue
+on the flap's rear edge plugs into a slot in the box's rear rim; the tongue
+root flexes when the flap opens/closes (flex stress runs within layer planes,
+so living-hinge durability is good). The front tuck tab + catch pocket hold
+the flap shut.
 
-  * Cigarette: king size 84 mm long, ~7.9 mm diameter (24.7 mm circumference
-    / pi — Godfrey Phillips spec sheet). Verify your brand with calipers.
-  * Stack 7 + 6 + 7 staggered rows: width 7 x 7.9 = 55.3 mm, staggered height
-    2 x (7.9 x sqrt(3)/2) + 7.9 = 21.7 mm.
-  * Cavity: 86 x 58 x 24 mm (cigarette + ~2 mm clearance per axis).
+Stack 7+6+7 staggered rows (real king-pack packing): cavity 86 x 58 x 24 mm.
+Cigarette: king size 84 mm long, ~7.9 mm dia (24.7 mm circumference / pi).
 
-Lid: friction slip-fit lip (LID_CLEARANCE) + a thumb notch scalloped into the
-front rim so the lid lifts without hardware — a cigarette case gets opened
-constantly, so no screws.
+PRINT ORIENTATIONS (both print-ready in export/):
+  * base:  open-side up, as modeled.
+  * flap:  plate flat on the bed, tongue + tuck tab pointing UP (as modeled).
+           In use the flap flips: plate onto the rim, tongue/tab hang down.
 
 Usage:
     python cad/organizers/cigarette_box.py            # headless
@@ -28,49 +30,49 @@ if str(REPO_ROOT) not in sys.path:
 
 import cadquery as cq
 
-from cad.common.tolerances import LID_CLEARANCE, WALL_THICKNESS
+from cad.common.tolerances import WALL_THICKNESS
 
 # --- Cigarette spec (mm) ----------------------------------------------------
-CIG_LEN = 84.0   # king size (Indian standard, verified 2026-12-31)
+CIG_LEN = 84.0   # king size (Indian standard)
 CIG_DIA = 7.9    # ~24.7 mm circumference / pi; verify your brand
+ROW_PITCH = CIG_DIA * 0.866  # staggered row pitch (sqrt(3)/2)
 
-# Stack: 7 + 6 + 7 staggered rows (hexagonal packing, as in real packs).
-STACK_ROWS = (7, 6, 7)
-ROW_PITCH = CIG_DIA * 0.866  # sqrt(3)/2 staggered row spacing
-
-# --- Cavity (mm) -------------------------------------------------------------
-CAV_X = CIG_LEN + 2.0                              # 86: length + 2 clearance
-CAV_Y = STACK_ROWS[0] * CIG_DIA + 2.0               # 57.3 -> rounded below
-CAV_Y = 58.0
-CAV_Z = 2.0 * ROW_PITCH + CIG_DIA + 2.0             # ~23.6 -> rounded below
-CAV_Z = 24.0
-
-OUTER_X = CAV_X + 2.0 * WALL_THICKNESS              # 89.2
-OUTER_Y = CAV_Y + 2.0 * WALL_THICKNESS              # 61.2
-BASE_H = CAV_Z + WALL_THICKNESS                     # 25.6
-
+# --- Box (mm) ----------------------------------------------------------------
+CAV_X = 86.0     # cigarette length + 2 clearance
+CAV_Y = 58.0     # 7 columns x 7.9 + clearance
+CAV_Z = 24.0     # staggered 7+6+7 stack height + clearance
+OUTER_X = CAV_X + 2.0 * WALL_THICKNESS   # 89.2
+OUTER_Y = CAV_Y + 2.0 * WALL_THICKNESS   # 61.2
+BASE_H = CAV_Z + WALL_THICKNESS          # 25.6
 CORNER_FILLET = 3.0
-LID_PLATE_T = 3.0
-LIP_DEPTH = 3.0
-LIP_THICKNESS = 2.0
 
-# --- Thumb notch (front = -Y long wall) --------------------------------------
-NOTCH_R = 8.0          # scoop radius
-NOTCH_LEN = 24.0       # localized scoop width along X
-NOTCH_Z_OVER = 2.5     # cylinder centre height above the rim
+FLAP_T = 2.4     # flap plate thickness
+
+# --- Tongue-and-slot hinge (rear rim) ----------------------------------------
+HINGE_W = 40.0        # tongue width along X
+TONGUE_T = 0.6        # tongue thickness (Y)
+TONGUE_DEPTH = 7.8    # tongue depth into the slot (Z)
+SLOT_T = 0.7          # slot width (Y) — 0.05 clearance per side
+SLOT_DEPTH = 8.0      # slot depth (Z) — 0.2 bottom clearance
+HINGE_SIDE_CLEAR = 0.5  # per-side X clearance tongue vs slot
+
+# --- Tuck tab + catch (front rim) --------------------------------------------
+TAB_W = 8.0
+TAB_T = 1.0
+TAB_H = 2.0
+CATCH_CLEAR = 0.2
 
 EXPORT_DIR = REPO_ROOT / "export"
 
 
 def make_base() -> cq.Workplane:
-    """Hollow box with a thumb-notch scallop in the front rim."""
+    """Box shell, open-side up, with the rear hinge slot and front tuck catch."""
     base = (
         cq.Workplane("XY")
         .box(OUTER_X, OUTER_Y, BASE_H, centered=(True, True, False))
         .edges("|Z")
         .fillet(CORNER_FILLET)
     )
-
     cavity = (
         cq.Workplane("XY", origin=(0, 0, WALL_THICKNESS))
         .box(CAV_X, CAV_Y, CAV_Z + 10.0, centered=(True, True, False))
@@ -79,47 +81,46 @@ def make_base() -> cq.Workplane:
     )
     base = base.cut(cavity)
 
-    # Thumb notch: horizontal cylinder (axis along X) centred above the front
-    # rim, scalloping a localized scoop into the rim/wall top for lid lifting.
-    notch = (
-        cq.Workplane("YZ", origin=(-NOTCH_LEN / 2.0, -(OUTER_Y / 2.0), BASE_H + NOTCH_Z_OVER))
-        .circle(NOTCH_R)
-        .extrude(NOTCH_LEN)
+    # Hinge slot in the rear rim (centered in the rear wall thickness).
+    slot = (
+        cq.Workplane("XY", origin=(0, (CAV_Y + OUTER_Y) / 4.0, BASE_H - SLOT_DEPTH))
+        .box(HINGE_W + 2.0 * HINGE_SIDE_CLEAR, SLOT_T, SLOT_DEPTH + 1.0,
+             centered=(True, True, False))
     )
-    base = base.cut(notch)
+    base = base.cut(slot)
+
+    # Tuck-tab catch pocket in the front rim.
+    catch = (
+        cq.Workplane("XY", origin=(0, -(CAV_Y + OUTER_Y) / 4.0,
+                                   BASE_H - TAB_H - CATCH_CLEAR))
+        .box(TAB_W + 2.0 * CATCH_CLEAR, TAB_T + 2.0 * CATCH_CLEAR,
+             TAB_H + CATCH_CLEAR + 1.0, centered=(True, True, False))
+    )
+    base = base.cut(catch)
     return base
 
 
-def make_lid() -> cq.Workplane:
-    """Matching lid plate with an alignment lip (friction slip fit)."""
-    lid = (
+def make_flap() -> cq.Workplane:
+    """Flap in PRINT orientation: plate flat, tongue + tuck tab pointing up."""
+    flap = (
         cq.Workplane("XY")
-        .box(OUTER_X, OUTER_Y, LID_PLATE_T, centered=(True, True, False))
+        .box(OUTER_X, OUTER_Y, FLAP_T, centered=(True, True, False))
         .edges("|Z")
         .fillet(CORNER_FILLET)
     )
-
-    lip_w = CAV_X - 2.0 * LID_CLEARANCE
-    lip_l = CAV_Y - 2.0 * LID_CLEARANCE
-    lip_fillet = CORNER_FILLET - LID_CLEARANCE
-    ring = (
-        cq.Workplane("XY", origin=(0, 0, -LIP_DEPTH))
-        .box(lip_w, lip_l, LIP_DEPTH, centered=(True, True, False))
-        .edges("|Z")
-        .fillet(lip_fillet)
+    # Rear hinge tongue (root fuses to the plate's top face at the rear edge).
+    tongue = (
+        cq.Workplane("XY", origin=(0, (CAV_Y + OUTER_Y) / 4.0, FLAP_T))
+        .box(HINGE_W, TONGUE_T, TONGUE_DEPTH, centered=(True, True, False))
     )
-    ring_hollow = (
-        cq.Workplane("XY", origin=(0, 0, -LIP_DEPTH - 1.0))
-        .box(
-            lip_w - 2.0 * LIP_THICKNESS,
-            lip_l - 2.0 * LIP_THICKNESS,
-            LIP_DEPTH + 2.0,
-            centered=(True, True, False),
-        )
-        .edges("|Z")
-        .fillet(max(lip_fillet - LIP_THICKNESS, 0.5))
+    flap = flap.union(tongue)
+    # Front tuck tab (snaps into the catch pocket in use).
+    tab = (
+        cq.Workplane("XY", origin=(0, -(CAV_Y + OUTER_Y) / 4.0, FLAP_T))
+        .box(TAB_W, TAB_T, TAB_H, centered=(True, True, False))
     )
-    return lid.union(ring.cut(ring_hollow))
+    flap = flap.union(tab)
+    return flap
 
 
 def report_bb(name: str, part: cq.Workplane) -> None:
@@ -133,20 +134,24 @@ def report_bb(name: str, part: cq.Workplane) -> None:
 
 def main() -> None:
     base = make_base()
-    lid = make_lid()
+    flap = make_flap()
 
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     base_path = EXPORT_DIR / "cigarette_box_base.step"
-    lid_path = EXPORT_DIR / "cigarette_box_lid.step"
+    flap_path = EXPORT_DIR / "cigarette_box_flap.step"
+    old_lid = EXPORT_DIR / "cigarette_box_lid.step"
+    if old_lid.exists():
+        old_lid.unlink()  # superseded by the flip-top flap
+
     cq.exporters.export(base, str(base_path))
-    cq.exporters.export(lid, str(lid_path))
+    cq.exporters.export(flap, str(flap_path))
 
     print("Exported:")
     print(f"  {base_path}")
-    print(f"  {lid_path}")
+    print(f"  {flap_path}")
     print("Bounding boxes:")
     report_bb("cigarette_box_base", base)
-    report_bb("cigarette_box_lid", lid)
+    report_bb("cigarette_box_flap", flap)
 
     if "--preview" in sys.argv:
         try:
@@ -157,7 +162,7 @@ def main() -> None:
                 "(macOS + VS Code only) for live preview."
             )
         else:
-            show(base, lid, names={"base": "cigarette_box_base", "lid": "cigarette_box_lid"})
+            show(base, flap, names={"base": "cigarette_box_base", "flap": "cigarette_box_flap"})
 
 
 if __name__ == "__main__":

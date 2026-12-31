@@ -118,24 +118,32 @@ Design facts:
 - The jar's butter-paper liner is the diffuser — keep the paper between the
   wall and the jar glass; the LED pockets face outward.
 
-## Cigarette storage box (20 king-size)
+## Cigarette storage box (20 king-size, flip-top)
 
 `cad/organizers/cigarette_box.py` — a pack-style box for **20 standard Indian
-king-size cigarettes** (84 mm long, ~7.9 mm diameter), mirroring the staggered
-**7 + 6 + 7** hexagonal arrangement real packs use.
+king-size cigarettes** (84 mm long, ~7.9 mm diameter) with a **real-pack
+flip-top lid**: a flap hinged at the back, tucking shut at the front — no
+hardware.
 
 ```bash
 uv run python cad/organizers/cigarette_box.py
 ```
 
-Exports `export/cigarette_box_base.step` and `export/cigarette_box_lid.step`.
+Exports `export/cigarette_box_base.step` and `export/cigarette_box_flap.step`
+(**print-ready orientations**: base open-side-up; flap plate flat with the
+tongue/tab pointing up — flip the flap in use so tongue/tab hang down).
 
-- Cavity **86 × 58 × 24 mm** (cigarette + ~2 mm clearance per axis).
-- Stack 7 + 6 + 7 staggered rows (row pitch = Ø × √3/2) — the same packing a
-  real king-size pack uses to fit 20 in a ~55 × 22 mm cross-section.
-- Lid: **friction slip-fit lip + thumb notch** scalloped into the front rim —
-  no hardware; the case gets opened constantly.
+- Cavity **86 × 58 × 24 mm**; stack **7 + 6 + 7 staggered** rows (row pitch =
+  Ø × √3/2) — the packing real king-size packs use.
+- **Hinge**: tongue-and-slot tab joint — a 0.6 × 40 × 7.8 mm tongue on the
+  flap's rear edge plugs into a slot in the rear rim; the tongue root flexes
+  (flex stress runs within layer planes → good living-hinge durability).
+  0.5 mm side clearance, 0.2 mm bottom clearance.
+- **Tuck catch**: an 8 × 1 × 2 mm tab on the flap's front edge snaps into a
+  catch pocket in the front rim (0.2 mm clearance) — lift the tab to open.
 - Verify your brand's diameter with calipers (`CIG_DIA`) — brands vary.
+- **Material**: PLA gives the best hinge fatigue life; PETG works but expect
+  fewer open/close cycles. Print both parts as oriented above, no supports.
 
 ## Bambu Studio print checklist
 
