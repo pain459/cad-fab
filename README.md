@@ -118,6 +118,25 @@ Design facts:
 - The jar's butter-paper liner is the diffuser — keep the paper between the
   wall and the jar glass; the LED pockets face outward.
 
+## Cigarette storage box (20 king-size)
+
+`cad/organizers/cigarette_box.py` — a pack-style box for **20 standard Indian
+king-size cigarettes** (84 mm long, ~7.9 mm diameter), mirroring the staggered
+**7 + 6 + 7** hexagonal arrangement real packs use.
+
+```bash
+uv run python cad/organizers/cigarette_box.py
+```
+
+Exports `export/cigarette_box_base.step` and `export/cigarette_box_lid.step`.
+
+- Cavity **86 × 58 × 24 mm** (cigarette + ~2 mm clearance per axis).
+- Stack 7 + 6 + 7 staggered rows (row pitch = Ø × √3/2) — the same packing a
+  real king-size pack uses to fit 20 in a ~55 × 22 mm cross-section.
+- Lid: **friction slip-fit lip + thumb notch** scalloped into the front rim —
+  no hardware; the case gets opened constantly.
+- Verify your brand's diameter with calipers (`CIG_DIA`) — brands vary.
+
 ## Bambu Studio print checklist
 
 1. Open Bambu Studio → **File → Import → Import STEP**, select the `.step` file
