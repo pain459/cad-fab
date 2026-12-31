@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# cad-fab specifics
+.DS_Store
+print/*.gcode.3mf

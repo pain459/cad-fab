@@ -1,0 +1,17 @@
+[project]
+name = "cad-fab"
+version = "0.1.0"
+description = "Parametric 3D-print designs (CadQuery) targeting the Bambu Lab A1"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cadquery>=2.4",
+]
+
+[dependency-groups]
+# Optional desktop preview group (macOS + VS Code only).
+# NOT installed by plain `uv sync` — keeps headless server installs clean.
+# Enable with: uv sync --group desktop   (or: uv run --group desktop ...)
+desktop = [
+    "ocp-vscode>=0.1.0",
+]
