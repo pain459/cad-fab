@@ -14,11 +14,13 @@ Licensed under the MIT + No Capture License (MITNC-1.1) — see `LICENSE`.
 ```text
 cad/
 ├── common/tolerances.py   # Shared Bambu A1 / 0.4 mm nozzle tolerance constants
-├── enclosures/            # Enclosure designs (sample_box.py)
-├── organizers/            # Organizer designs (placeholder)
-└── fun/                   # Fun designs (placeholder)
+├── enclosures/            # Enclosure designs (sample_box.py, stingray_box.py)
+├── desk/                  # Desk designs (holders, stands, cable tray)
+├── organizers/            # Organizer designs (cigarette_box.py)
+└── fun/                   # Fun designs (firefly_jar_lantern.py, geometry_shapes.py)
 export/                    # Generated .step files (tracked)
 print/                     # Saved Bambu Studio .3mf projects
+references/                # Reference images (local only, git-ignored)
 ```
 
 ## Setup
@@ -151,6 +153,60 @@ plug into the collar).
 - Verify your brand's diameter with calipers (`CIG_DIA`) — brands vary.
 - **Material**: PLA gives the best hinge fatigue life; PETG works but expect
   fewer open/close cycles. Print both parts as oriented above, no supports.
+
+## Desk designs
+
+Five desktop/under-desk designs in `cad/desk/` — all print support-free as
+modeled:
+
+```bash
+uv run python cad/desk/sd_card_holder.py     # microSD slot block (6 cards)
+uv run python cad/desk/devboard_dock.py      # ESP32 DevKit V1 dock
+uv run python cad/desk/cable_tray.py         # under-desk cable tray
+uv run python cad/desk/phone_stand.py        # phone/tablet wedge stand
+uv run python cad/desk/headphone_stand.py    # headphone hook stand
+```
+
+- **sd_card_holder**: desktop block, 6 upright microSD slots (15 × 11 × 1 mm
+  cards) + thumb scallops over each slot for removal. `N_SLOTS` parametric.
+- **devboard_dock**: plate with four M2.5 self-tap standoffs at the verified
+  **46.8 × 23.4 mm** DevKit V1 hole pattern (Ø2.1 pilots, Ø7 × 5 mm
+  standoffs); rounded USB passthrough notch at the -X edge so the cable
+  reaches the board port without lifting it.
+- **cable_tray**: tray hangs below the desk edge via two integral hooks
+  (40 mm wide, 6 mm thick) capturing the edge — desk thickness parametric
+  (`DESK_T`, default 18 mm + 0.6 mm clearance). Hook bar undersides slope at
+  45° → prints support-free. No hardware.
+- **phone_stand**: wedge stand — phone rests in a front groove (9.5 mm wide,
+  parametric device thickness) and leans on a 60° backrest; rounded 18 × 10 mm
+  cable slot in the backrest passes the charging cable.
+- **headphone_stand**: Ø110 × 12 mm base, Ø24 × 190 mm post, Ø16 mm hook
+  (arm out, 90° bend up-and-back, retaining tip). Prints as modeled; cylinder
+  surfaces are self-supporting.
+
+## Fun geometry shapes
+
+`cad/fun/geometry_shapes.py` — parametric math shapes, all watertight solids:
+
+```bash
+uv run python cad/fun/geometry_shapes.py                  # build all
+uv run python cad/fun/geometry_shapes.py --shape mobius   # build one
+```
+
+Exports `export/geometry_<name>.step`:
+
+- **mobius** — genuine Mobius strip: a half-twist band (R=55 mm, 18 × 2.5 mm
+  section) lofted from 72 section wires whose frames rotate by θ/2 around the
+  path, closing on themselves after a full loop.
+- **twistprism** — 45 mm square prism twisted 180° over 140 mm.
+- **coil** — helical coil spring (Ø56 mm helix, Ø6 mm wire, 14 mm pitch, 5
+  turns), circular profile swept along the helix.
+- **knot** — trefoil torus knot (p=2, q=3), Ø8 mm tube swept along the knot
+  path.
+
+Mobius and twistprism are lofted; coil and knot are swept (OCC lofts of
+rotating circular sections are unreliable — sweep with Frenet frames is the
+robust path).
 
 ## Bambu Studio print checklist
 
