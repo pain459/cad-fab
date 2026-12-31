@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Cigarette storage box — 20 Indian king-size cigarettes, flip-top pack style.
 
-Real-pack experience: a flap hinged at the back, tucking shut at the front —
-no hardware. The hinge is a TONGUE-AND-SLOT tab joint: a thin vertical tongue
-on the flap's rear edge plugs into a slot in the box's rear rim; the tongue
-root flexes when the flap opens/closes (flex stress runs within layer planes,
-so living-hinge durability is good). The front tuck tab + catch pocket hold
-the flap shut.
+Real-pack experience: a flap hinged at ONE SHORT END (61.2 mm side), tucking
+shut at the opposite short end — no hardware, cap-style flip from the short
+side. The hinge is a TONGUE-AND-SLOT tab joint: a thin vertical tongue on the
+flap's -X end edge plugs into a slot in the box's -X end rim; the tongue root
+flexes when the flap opens/closes (flex stress runs within layer planes, so
+living-hinge durability is good). The +X tuck tab + catch pocket hold the
+flap shut.
 
 Stack 7+6+7 staggered rows (real king-pack packing): cavity 86 x 58 x 24 mm.
 Cigarette: king size 84 mm long, ~7.9 mm dia (24.7 mm circumference / pi).
@@ -81,19 +82,19 @@ def make_base() -> cq.Workplane:
     )
     base = base.cut(cavity)
 
-    # Hinge slot in the rear rim (centered in the rear wall thickness).
+    # Hinge slot in the -X short-end rim (centered in the end wall thickness).
     slot = (
-        cq.Workplane("XY", origin=(0, (CAV_Y + OUTER_Y) / 4.0, BASE_H - SLOT_DEPTH))
-        .box(HINGE_W + 2.0 * HINGE_SIDE_CLEAR, SLOT_T, SLOT_DEPTH + 1.0,
+        cq.Workplane("XY", origin=(-(CAV_X + OUTER_X) / 4.0, 0, BASE_H - SLOT_DEPTH))
+        .box(SLOT_T, HINGE_W + 2.0 * HINGE_SIDE_CLEAR, SLOT_DEPTH + 1.0,
              centered=(True, True, False))
     )
     base = base.cut(slot)
 
-    # Tuck-tab catch pocket in the front rim.
+    # Tuck-tab catch pocket in the +X short-end rim.
     catch = (
-        cq.Workplane("XY", origin=(0, -(CAV_Y + OUTER_Y) / 4.0,
+        cq.Workplane("XY", origin=((CAV_X + OUTER_X) / 4.0, 0,
                                    BASE_H - TAB_H - CATCH_CLEAR))
-        .box(TAB_W + 2.0 * CATCH_CLEAR, TAB_T + 2.0 * CATCH_CLEAR,
+        .box(TAB_T + 2.0 * CATCH_CLEAR, TAB_W + 2.0 * CATCH_CLEAR,
              TAB_H + CATCH_CLEAR + 1.0, centered=(True, True, False))
     )
     base = base.cut(catch)
@@ -108,16 +109,16 @@ def make_flap() -> cq.Workplane:
         .edges("|Z")
         .fillet(CORNER_FILLET)
     )
-    # Rear hinge tongue (root fuses to the plate's top face at the rear edge).
+    # Hinge tongue on the -X short end (root fuses to the plate's top face).
     tongue = (
-        cq.Workplane("XY", origin=(0, (CAV_Y + OUTER_Y) / 4.0, FLAP_T))
-        .box(HINGE_W, TONGUE_T, TONGUE_DEPTH, centered=(True, True, False))
+        cq.Workplane("XY", origin=(-(CAV_X + OUTER_X) / 4.0, 0, FLAP_T))
+        .box(TONGUE_T, HINGE_W, TONGUE_DEPTH, centered=(True, True, False))
     )
     flap = flap.union(tongue)
-    # Front tuck tab (snaps into the catch pocket in use).
+    # Tuck tab on the +X short end (snaps into the catch pocket in use).
     tab = (
-        cq.Workplane("XY", origin=(0, -(CAV_Y + OUTER_Y) / 4.0, FLAP_T))
-        .box(TAB_W, TAB_T, TAB_H, centered=(True, True, False))
+        cq.Workplane("XY", origin=((CAV_X + OUTER_X) / 4.0, 0, FLAP_T))
+        .box(TAB_T, TAB_W, TAB_H, centered=(True, True, False))
     )
     flap = flap.union(tab)
     return flap

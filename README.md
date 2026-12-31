@@ -122,8 +122,8 @@ Design facts:
 
 `cad/organizers/cigarette_box.py` — a pack-style box for **20 standard Indian
 king-size cigarettes** (84 mm long, ~7.9 mm diameter) with a **real-pack
-flip-top lid**: a flap hinged at the back, tucking shut at the front — no
-hardware.
+flip-top lid**: a flap hinged at one short end (61.2 mm side) and tucking
+shut at the opposite short end — cap-style, no hardware.
 
 ```bash
 uv run python cad/organizers/cigarette_box.py
@@ -135,12 +135,13 @@ tongue/tab pointing up — flip the flap in use so tongue/tab hang down).
 
 - Cavity **86 × 58 × 24 mm**; stack **7 + 6 + 7 staggered** rows (row pitch =
   Ø × √3/2) — the packing real king-size packs use.
-- **Hinge**: tongue-and-slot tab joint — a 0.6 × 40 × 7.8 mm tongue on the
-  flap's rear edge plugs into a slot in the rear rim; the tongue root flexes
-  (flex stress runs within layer planes → good living-hinge durability).
-  0.5 mm side clearance, 0.2 mm bottom clearance.
-- **Tuck catch**: an 8 × 1 × 2 mm tab on the flap's front edge snaps into a
-  catch pocket in the front rim (0.2 mm clearance) — lift the tab to open.
+- **Hinge**: tongue-and-slot tab joint on ONE SHORT END (61.2 mm side) — a
+  0.6 × 40 × 7.8 mm tongue on the flap's -X end edge plugs into a slot in the
+  -X end rim; the tongue root flexes (flex stress runs within layer planes →
+  good living-hinge durability). 0.5 mm side clearance, 0.2 mm bottom
+  clearance. Cap-style flip from the short side.
+- **Tuck catch**: an 8 × 1 × 2 mm tab on the flap's +X end edge snaps into a
+  catch pocket in the +X end rim (0.2 mm clearance) — lift the tab to open.
 - Verify your brand's diameter with calipers (`CIG_DIA`) — brands vary.
 - **Material**: PLA gives the best hinge fatigue life; PETG works but expect
   fewer open/close cycles. Print both parts as oriented above, no supports.
