@@ -208,6 +208,26 @@ Mobius and twistprism are lofted; coil and knot are swept (OCC lofts of
 rotating circular sections are unreliable — sweep with Frenet frames is the
 robust path).
 
+## Liverpool FC keychain
+
+`cad/fun/liverpool_keychain.py` — a round Liverpool keychain:
+
+```bash
+uv run python cad/fun/liverpool_keychain.py
+```
+
+Exports `export/liverpool_keychain.step` (prints flat, no supports).
+
+- **Ø63.5 mm disc × 6.35 mm thick** (2.5" × 0.25"), **O5 mm keyring hole**
+  near the rim (~5 mm of material left).
+- **Bold "LFC" through-cut** (0.25" engraving depth = full thickness, stencil
+  style — L/F/C have no enclosed counters, so nothing floats).
+- **"YOU'LL NEVER WALK ALONE" recessed 1.5 mm** (`ANTHEM_DEPTH`) — through-cut
+  small letters would leave floating counter islands inside the O/A/R glyphs.
+- Recessed border ring groove (decorative, stays connected).
+- Headless-safe: uses the system **DejaVu Sans Bold** font via CadQuery
+  `text()` (verified present on the server).
+
 ## Bambu Studio print checklist
 
 1. Open Bambu Studio → **File → Import → Import STEP**, select the `.step` file
